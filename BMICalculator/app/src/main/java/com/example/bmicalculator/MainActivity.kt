@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -28,13 +29,22 @@ class MainActivity : AppCompatActivity() {
         val etWeight = findViewById<EditText>(R.id.etWeight)
 
         btnShow.setOnClickListener {
-            val intent = Intent(this, ResultActivity::class.java)
-            // Pass the string values to the next activity
-            intent.putExtra("NAME", etName.text.toString())
-            intent.putExtra("AGE", etAge.text.toString())
-            intent.putExtra("HEIGHT", etHeight.text.toString())
-            intent.putExtra("WEIGHT", etWeight.text.toString())
-            startActivity(intent)
+            val name = etName.text.toString()
+            val age = etAge.text.toString()
+            val h = etHeight.text.toString()
+            val w = etWeight.text.toString()
+
+            if (name.isBlank() || h.isBlank() || w.isBlank()) {
+                Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show()
+            } else {
+                val intent = Intent(this, ResultActivity::class.java).apply {
+                    putExtra("NAME", name)
+                    putExtra("AGE", age)
+                    putExtra("HEIGHT", h)
+                    putExtra("WEIGHT", w)
+                }
+                startActivity(intent)
+            }
         }
     }
 }

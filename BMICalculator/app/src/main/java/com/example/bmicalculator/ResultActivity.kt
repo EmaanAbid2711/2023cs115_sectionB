@@ -6,6 +6,7 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
@@ -15,43 +16,39 @@ class ResultActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_result)
 
-        // Note: Changed ID to main_result to match the XML
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main_result)) { v, insets ->
+        val root = findViewById<ConstraintLayout>(R.id.main_result)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
-        val tvResult = findViewById<TextView>(R.id.tvResult)
+        val tvStatus = findViewById<TextView>(R.id.tvStatus)
+        val tvScore = findViewById<TextView>(R.id.tvBMIScore)
+        val tvDetails = findViewById<TextView>(R.id.tvDetails)
         val btnBack = findViewById<Button>(R.id.btnBack)
 
-        // 1. Get data from Intent
-        val name = intent.getStringExtra("NAME") ?: "N/A"
-        val age = intent.getStringExtra("AGE") ?: "N/A"
-        val heightStr = intent.getStringExtra("HEIGHT") ?: "0"
-        val weightStr = intent.getStringExtra("WEIGHT") ?: "0"
+        val name = intent.getStringExtra("NAME") ?: ""
+        val age = intent.getStringExtra("AGE") ?: ""
+        val h = intent.getStringExtra("HEIGHT")?.toDoubleOrNull() ?: 0.0
+        val w = intent.getStringExtra("WEIGHT")?.toDoubleOrNull() ?: 0.0
 
-        // 2. Convert to numbers for math
-        val heightCm = heightStr.toDoubleOrNull() ?: 0.0
-        val weightKg = weightStr.toDoubleOrNull() ?: 0.0
+        val bmi = if (h > 0) w / ((h / 100) * (h / 100)) else 0.0
 
-        // 3. BMI Calculation Logic
-        val heightM = heightCm / 100
-        val bmi = if (heightM > 0) weightKg / (heightM * heightM) else 0.0
-
-        // 4. Determine Category and Color based on your instructions
-        val (category, color) = when {
-            bmi < 18.5 -> "Underweight" to Color.BLUE
-            bmi <= 24.9 -> "Normal" to Color.GREEN
-            else -> "Overweight" to Color.RED
+        // Determine Status and dynamic color
+        val (status, color, bg) = when {
+            bmi < 18.5 -> Triple("UNDERWEIGHT", Color.parseColor("#2196F3"), "#E3F2FD")
+            bmi <= 24.9 -> Triple("NORMAL", Color.parseColor("#4CAF50"), "#E8F5E9")
+            else -> Triple("OVERWEIGHT", Color.parseColor("#F44336"), "#FFEBEE")
         }
 
-        // 5. Build and set the display text
-        val resultText = "Name: $name\nAge: $age\nBMI: ${"%.2f".format(bmi)}\nResult: $category"
-        tvResult.text = resultText
-        tvResult.setTextColor(color)
+        // Apply visual updates
+        tvStatus.text = status
+        tvStatus.setTextColor(color)
+        tvScore.text = "%.1f".format(bmi)
+        tvDetails.text = "Hello $name ($age yrs),\nyour BMI indicates you are in the $status category."
+        root.setBackgroundColor(Color.parseColor(bg))
 
-        // 6. Back button logic
         btnBack.setOnClickListener { finish() }
     }
 }
