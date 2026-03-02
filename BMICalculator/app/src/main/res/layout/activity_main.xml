@@ -44,8 +44,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="55dp"
                 android:background="@android:color/transparent"
+                android:backgroundTint="#FF0F43"
+                android:foregroundGravity="fill"
+                android:foregroundTint="#00BCD4"
                 android:hint="Name"
-                android:padding="10dp" />
+                android:padding="10dp"
+                android:textColorLink="#3F51B5" />
 
             <View
                 android:layout_width="match_parent"
