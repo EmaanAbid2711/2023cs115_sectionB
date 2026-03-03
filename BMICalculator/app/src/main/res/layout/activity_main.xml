@@ -46,10 +46,11 @@
                 android:background="@android:color/transparent"
                 android:backgroundTint="#FF0F43"
                 android:foregroundGravity="fill"
-                android:foregroundTint="#00BCD4"
+                android:foregroundTint="#3E4143"
                 android:hint="Name"
                 android:padding="10dp"
-                android:textColorLink="#3F51B5" />
+                android:textColor="@color/black"
+                android:textColorLink="#070707" />
 
             <View
                 android:layout_width="match_parent"
@@ -65,6 +66,7 @@
                 android:drawableTint="#3F51B5"
                 android:hint="Age"
                 android:inputType="number"
+                android:textColor="@color/black"
                 android:padding="10dp" />
 
             <View
@@ -79,6 +81,7 @@
                 android:layout_height="55dp"
                 android:background="@android:color/transparent"
                 android:hint="Height (cm)"
+                android:textColor="@color/black"
                 android:inputType="numberDecimal"
                 android:padding="10dp" />
 
@@ -94,6 +97,7 @@
                 android:layout_height="55dp"
                 android:background="@android:color/transparent"
                 android:hint="Weight (kg)"
+                android:textColor="@color/black"
                 android:inputType="numberDecimal"
                 android:padding="10dp" />
 
